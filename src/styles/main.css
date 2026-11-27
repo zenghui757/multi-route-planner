@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ 主题变量：默认夜间（延续原视觉），html.light 为日间 ============ */
+/* 深色同时绑定 :root 与 html.dark，避免「无类 / 仅 dark 类」两种状态下出现差异 */
+:root,
+html.dark {
+  --c-base: 15 23 42;   /* 页面/地图底 slate-900 */
+  --c-panel: 30 41 59;  /* 面板 slate-800 */
+  --c-subtle: 51 65 85; /* 次级按钮/色块底 slate-700 */
+  --c-strong: 241 245 249; --c-main: 226 232 240; --c-soft: 203 213 225;
+  --c-muted: 148 163 184; --c-faint: 100 116 139;
+  --c-line: 51 65 85;   /* 常规边框 slate-700 */
+  --c-edge: 71 85 105;  /* 输入框边框 slate-600 */
+  --c-error-bg: 69 10 10; --c-error-border: 127 29 29;
+  --c-error-title: 252 165 165; --c-error-text: 254 226 226;
+  --c-ok-bg: 20 46 25; --c-ok-border: 21 94 60; --c-ok-text: 134 239 172;
+  --c-warn-bg: 69 26 3; --c-warn-border: 146 64 14; --c-warn-text: 252 211 77;
+  --c-accent: 147 197 253;
+  color-scheme: dark;
+}
+
+html.light {
+  --c-base: 248 250 252; --c-panel: 255 255 255; --c-subtle: 226 232 240;
+  --c-strong: 15 23 42; --c-main: 30 41 59; --c-soft: 51 65 85;
+  --c-muted: 71 85 105; --c-faint: 148 163 184;
+  --c-line: 226 232 240; --c-edge: 203 213 225;
+  --c-error-bg: 254 226 226; --c-error-border: 252 165 165;
+  --c-error-title: 153 27 27; --c-error-text: 127 29 29;
+  --c-ok-bg: 220 252 231; --c-ok-border: 134 239 172; --c-ok-text: 21 128 61;
+  --c-warn-bg: 254 243 199; --c-warn-border: 252 211 77; --c-warn-text: 146 64 14;
+  --c-accent: 29 78 216;
+  color-scheme: light;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: rgb(var(--c-base));
+  transition: background-color 0.2s ease, color 0.2s ease;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 滚动条细化，避免面板内滚动条突兀 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.55);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 高德地图默认 logo 与版权无需隐藏，保持合规 */
+
+/* 表单元素基础样式统一 */
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* 高德 AutoComplete 搜索建议下拉框：跟随主题（高德 v2.0 用独立 DOM 挂 body，选项类名为 .auto-item） */
+.amap-sug-result {
+  z-index: 10000 !important;
+  background-color: rgb(var(--c-panel)) !important;
+  color: rgb(var(--c-main)) !important;
+  border-color: rgb(var(--c-edge)) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+/* 选项：按真实类名 .auto-item 覆盖，> div 通配兜底防类名变动 */
+.amap-sug-result .auto-item,
+.amap-sug-result > div {
+  color: rgb(var(--c-main)) !important;
+  background-color: transparent !important;
+}
+.amap-sug-result .auto-item:hover,
+.amap-sug-result .auto-item.active,
+.amap-sug-result .auto-item.selected,
+.amap-sug-result > div:hover {
+  background-color: rgb(var(--c-subtle)) !important;
+  color: rgb(var(--c-strong)) !important;
+}

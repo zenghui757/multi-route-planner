@@ -1,0 +1,33 @@
+# ---------- 依赖 ----------
+node_modules/
+
+# ---------- 构建产物 ----------
+dist/
+dist-ssr/
+
+# ---------- 环境变量 / 密钥（真实 Key 只留在本机，绝不入库）----------
+# 只拦【项目根目录】的配置：那才是 Vite 真正读取、会被编译进 dist 的文件。
+# 子目录 API密钥配置/.env.local 是不含任何真实 Key 的占位模板，随项目分发。
+/.env
+/.env.local
+/.env.*.local
+
+# ---------- 本地工具与缓存 ----------
+.workbuddy/
+.vite/
+*.tsbuildinfo
+
+# ---------- 日志 ----------
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# ---------- 压缩包 ----------
+*.zip
+*.rar
+*.7z
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
