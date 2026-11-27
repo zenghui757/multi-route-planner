@@ -2,7 +2,7 @@
  * parseAddressList 单元测试（无需网络/浏览器）
  * 运行：node scripts/test-parse-text.mjs
  */
-import { parseAddressList } from '../src/core/format.js';
+import { parseAddressList } from '../../src/core/format.js';
 
 let passed = 0, failed = 0;
 const check = (name, ok, detail = '') => {

@@ -12,7 +12,7 @@ const log = createLogger('cache');
 export class TTLCache {
   /**
    * @param {number} ttlMs 有效期（毫秒）
-   * @param {number} maxSize 最大条目数，超出后淘汰最旧条目
+   * @param {number} maxSize 最大条目数，超出后按 LRU 淘汰最久未使用的条目
    */
   constructor(ttlMs = 30 * 60 * 1000, maxSize = 200) {
     this.ttlMs = ttlMs;
@@ -40,17 +40,23 @@ export class TTLCache {
       log.debug(`缓存已过期: ${key}`);
       return undefined;
     }
+    // LRU：命中即移到队尾（Map 保持插入序），淘汰时丢的才是真正最久未用的那条。
+    // 距离矩阵会反复命中同一批点位，FIFO 会把仍在热用的条目先踢掉。
+    this.map.delete(key);
+    this.map.set(key, item);
     this.hitCount++;
     log.debug(`缓存命中: ${key}`);
     return item.value;
   }
 
   set(key, value) {
+    // 已存在则先删再插，保证更新也算一次「最近使用」
+    if (this.map.has(key)) this.map.delete(key);
     if (this.map.size >= this.maxSize) {
-      // 淘汰最早插入的一条
+      // 淘汰队首（最久未使用）
       const oldestKey = this.map.keys().next().value;
       this.map.delete(oldestKey);
-      log.debug(`缓存已满，淘汰: ${oldestKey}`);
+      log.debug(`缓存已满，LRU 淘汰: ${oldestKey}`);
     }
     this.map.set(key, { value, createdAt: Date.now() });
     log.debug(`缓存写入: ${key}`);

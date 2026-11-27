@@ -5,7 +5,7 @@
  * 怀疑是免费版 QPS 限制极严导致的。这里改为「单次请求 + 失败退避重试」验证。
  */
 
-import { requireWebKey } from './lib/amapKey.mjs';
+import { requireWebKey } from '../lib/amapKey.mjs';
 const KEY = requireWebKey();
 const BASE = 'https://restapi.amap.com';
 

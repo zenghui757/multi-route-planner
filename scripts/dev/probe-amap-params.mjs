@@ -3,7 +3,7 @@
  * 用于定位 INVALID_PARAMS 的具体原因
  */
 
-import { requireWebKey } from './lib/amapKey.mjs';
+import { requireWebKey } from '../lib/amapKey.mjs';
 const KEY = requireWebKey();
 const BASE = 'https://restapi.amap.com';
 

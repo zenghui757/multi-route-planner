@@ -187,15 +187,16 @@ npm run build:publish    # 对外发布构建：自动临时移除 .env.local �
 │       ├── LogPanel.vue           日志面板：实时日志与错误列表
 │       └── AiChatDrawer.vue       AI 助手：自然语言交互与工具调用编排
 │
-├── scripts/                       测试与验证脚本（Node 直接运行）
-│   ├── lib/amapKey.mjs            脚本共用：从 .env.local 读 Key（项目内不硬编码密钥）
-│   ├── test-solver.mjs            算法回归测试（11 组用例 36 项断言，含暴力枚举交叉验证）
-│   ├── test-integration.mjs       端到端集成测试（真实调用高德接口）
-│   ├── test-parse-text.mjs        批量地址解析单测
+├── scripts/                       构建与共用工具
 │   ├── build-publish.mjs          发布构建守护（自动排除 .env.local 再打包）
-│   ├── verify-*.mjs               浏览器端到端验证（playwright-core）
-│   ├── retake-doc-shots.mjs       文档截图一键重拍
-│   └── probe-*.mjs                接口探测脚本（排查接口问题时用）
+│   ├── lib/amapKey.mjs            脚本共用：从 .env.local 读 Key（项目内不硬编码密钥）
+│   └── dev/                       开发期一次性脚本（不进发布产物，按需运行）
+│       ├── test-solver.mjs            算法回归测试（11 组用例 36 项断言，含暴力枚举交叉验证）
+│       ├── test-integration.mjs       端到端集成测试（真实调用高德接口）
+│       ├── test-parse-text.mjs        批量地址解析单测
+│       ├── verify-*.mjs               浏览器端到端验证（playwright-core）
+│       ├── retake-doc-shots.mjs       文档截图一键重拍
+│       └── probe-*.mjs                接口探测脚本（排查接口问题时用）
 │
 ├── screenshots/                   文档截图（各功能界面，底图正常加载状态）
 └── dist/                          生产构建产物（npm run build:publish）
@@ -208,22 +209,22 @@ npm run build:publish    # 对外发布构建：自动临时移除 .env.local �
 ```bash
 # 算法回归测试（无需网络；11 组用例 36 项断言，
 # 含 Held-Karp 与全排列暴力枚举的交叉验证，证明精确性）
-node scripts/test-solver.mjs
+node scripts/dev/test-solver.mjs
 
 # 端到端集成测试（真实调用高德接口，验证矩阵构建与三种模式求解）
-node scripts/test-integration.mjs
+node scripts/dev/test-integration.mjs
 
 # 批量地址解析单测
-node scripts/test-parse-text.mjs
+node scripts/dev/test-parse-text.mjs
 
 # 浏览器端到端验证（需先 npm run dev；Key 运行时注入）
-node scripts/verify-edit-alt.mjs   # 编辑模式/备选路线/路况/主控复选框
-node scripts/verify-history.mjs    # 规划历史：记录/恢复/刷新保留/清空
-node scripts/verify-key-banner.mjs # 未配置提醒横幅闭环
-node scripts/verify-layers.mjs     # 图层面板：卫星图/路况/3D 视角
-node scripts/verify-transit-ui.mjs # 地铁官方配色映射 + 悬停气泡主题
-node scripts/shot-tooltip-theme.mjs # 气泡双主题对比度（WCAG）核对
-node scripts/verify-transit-realroad.mjs # 公交真实路线沿道路渲染（需 Key 白名单）
+node scripts/dev/verify-edit-alt.mjs   # 编辑模式/备选路线/路况/主控复选框
+node scripts/dev/verify-history.mjs    # 规划历史：记录/恢复/刷新保留/清空
+node scripts/dev/verify-key-banner.mjs # 未配置提醒横幅闭环
+node scripts/dev/verify-layers.mjs     # 图层面板：卫星图/路况/3D 视角
+node scripts/dev/verify-transit-ui.mjs # 地铁官方配色映射 + 悬停气泡主题
+node scripts/dev/shot-tooltip-theme.mjs # 气泡双主题对比度（WCAG）核对
+node scripts/dev/verify-transit-realroad.mjs # 公交真实路线沿道路渲染（需 Key 白名单）
 ```
 
 最近一次全量验证：算法 **36/36**、集成 **17/17**、解析 **12/12**、浏览器交互 **29/29**、
@@ -318,3 +319,9 @@ AI 助手被约束为：所有距离、时长必须通过调用 `solve_route` �
 - **距离按对称处理**：A→B 与 B→A 取同一数值（实测差异约 6%），    
   若需精确的非对称距离，可在设置中将间隔调大并关闭对称优化。
 - **备选路线仅驾车支持**：高德步行/骑行/公交接口只返回单条路线。
+
+---
+
+## 九、License
+
+[MIT](./LICENSE) © 2026 zenghui757

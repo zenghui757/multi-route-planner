@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 
 // 从 .env.local 读 Web Key（不入库）
-const env = readFileSync(new URL('../.env.local', import.meta.url), 'utf-8');
+const env = readFileSync(new URL('../../.env.local', import.meta.url), 'utf-8');
 const key = (env.match(/VITE_AMAP_WEB_KEY=([^\s]+)/) || [])[1];
 if (!key) { console.error('未找到 VITE_AMAP_WEB_KEY'); process.exit(1); }
 

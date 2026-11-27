@@ -7,10 +7,10 @@
  * 避免把算法 bug 混进界面问题里难以定位。
  */
 
-import { solveTSP } from '../src/core/solver/tsp.js';
-import { solveStar } from '../src/core/solver/star.js';
-import { calcRoute } from '../src/core/solver/matrixUtils.js';
-import { setLogLevel } from '../src/core/logger.js';
+import { solveTSP } from '../../src/core/solver/tsp.js';
+import { solveStar } from '../../src/core/solver/star.js';
+import { calcRoute } from '../../src/core/solver/matrixUtils.js';
+import { setLogLevel } from '../../src/core/logger.js';
 
 // 测试时只看关键信息
 setLogLevel('WARN');

@@ -19,12 +19,12 @@ globalThis.localStorage = {
   }
 };
 globalThis.__AMAP_WEB_KEY__ = requireWebKey();
-import { requireWebKey } from './lib/amapKey.mjs';
+import { requireWebKey } from '../lib/amapKey.mjs';
 
-const { buildDistanceMatrix } = await import('../src/core/distanceMatrix.js');
-const { solveTSP } = await import('../src/core/solver/tsp.js');
-const { solveStar } = await import('../src/core/solver/star.js');
-const { setLogLevel } = await import('../src/core/logger.js');
+const { buildDistanceMatrix } = await import('../../src/core/distanceMatrix.js');
+const { solveTSP } = await import('../../src/core/solver/tsp.js');
+const { solveStar } = await import('../../src/core/solver/star.js');
+const { setLogLevel } = await import('../../src/core/logger.js');
 
 setLogLevel('WARN'); // 只看关键输出
 

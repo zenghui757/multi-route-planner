@@ -7,7 +7,7 @@
  *  3. 验证距离对称性（A→B 与 B→A 是否接近）
  */
 
-import { requireWebKey } from './lib/amapKey.mjs';
+import { requireWebKey } from '../lib/amapKey.mjs';
 const KEY = requireWebKey();
 const BASE = 'https://restapi.amap.com';
 

@@ -9,7 +9,7 @@
  * 运行：node scripts/test-amap-api.mjs
  */
 
-import { requireWebKey } from './lib/amapKey.mjs';
+import { requireWebKey } from '../lib/amapKey.mjs';
 const KEY = requireWebKey();
 const BASE = 'https://restapi.amap.com';
 
