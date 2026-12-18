@@ -15,6 +15,7 @@ import ES from './messages-es.js';
 import ZH_CN from './messages-zh-cn.js';
 import ZH_TW from './messages-zh-tw.js';
 import HTML from './messages-html.js';
+import EXTRA from './messages-extra.js';
 
 // 富文本块（html.*）并入各语言字典
 Object.assign(ZH_CN, HTML['zh-CN']);
@@ -22,6 +23,10 @@ Object.assign(EN, HTML.en);
 Object.assign(JA, HTML.ja);
 Object.assign(KO, HTML.ko);
 Object.assign(ES, HTML.es);
+Object.assign(EN, EXTRA.en);
+Object.assign(JA, EXTRA.ja);
+Object.assign(KO, EXTRA.ko);
+Object.assign(ES, EXTRA.es);
 
 export const LANGS = [
   { code: 'zh-CN', label: '简体中文' },
