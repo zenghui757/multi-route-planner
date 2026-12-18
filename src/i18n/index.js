@@ -12,6 +12,7 @@ import EN from './messages-en.js';
 import JA from './messages-ja.js';
 import KO from './messages-ko.js';
 import ES from './messages-es.js';
+import RU from './messages-ru.js';
 import ZH_CN from './messages-zh-cn.js';
 import ZH_TW from './messages-zh-tw.js';
 import HTML from './messages-html.js';
@@ -34,12 +35,13 @@ export const LANGS = [
   { code: 'en', label: 'English' },
   { code: 'ja', label: '日本語' },
   { code: 'ko', label: '한국어' },
-  { code: 'es', label: 'Español' }
+  { code: 'es', label: 'Español' },
+  { code: 'ru', label: 'Русский' }
 ];
 
 const STORAGE_KEY = 'mrp_lang';
 const SUPPORTED = LANGS.map((l) => l.code);
-export const DICTS = { 'zh-CN': ZH_CN, 'zh-TW': ZH_TW, en: EN, ja: JA, ko: KO, es: ES };
+export const DICTS = { 'zh-CN': ZH_CN, 'zh-TW': ZH_TW, en: EN, ja: JA, ko: KO, es: ES, ru: RU };
 
 /* ---------- 键匹配：忽略空白差异（换行 / 缩进不影响命中） ---------- */
 export function normKey(s) {
@@ -73,6 +75,7 @@ function detectLang() {
   if (low.startsWith('ja')) return 'ja';
   if (low.startsWith('ko')) return 'ko';
   if (low.startsWith('es')) return 'es';
+  if (low.startsWith('ru')) return 'ru';
   if (low.startsWith('en')) return 'en';
   return 'zh-CN';
 }

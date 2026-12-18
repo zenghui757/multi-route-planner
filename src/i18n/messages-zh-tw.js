@@ -209,4 +209,10 @@ export default {
   'html.settingsLlm': '<span class="text-muted font-medium">用途：</span>僅 AI 助手對話使用，手動規劃完全不需要它（距離與路線數據都來自高德接口，不經大模型）。<br /><span class="text-muted font-medium">申請：</span>platform.deepseek.com（或所選兼容服務商的開放平臺）註冊後創建 API Key。',
   'html.settingsPersist': '<span class="text-muted font-medium">關於保存：</span>以上配置保存在本機瀏覽器的 localStorage——<span class="text-soft">關閉網頁、明天再開、重啓電腦都不會丟失，無需重新填寫</span>；僅在換瀏覽器、清除瀏覽器數據或換電腦時才需要重填。喜歡文件方式配置的，見項目內「API密鑰配置」文件夾（含模板與示例）。',
   'html.tileHint': '底圖瓦片未加載：你的高德 JS Key 可能設置了域名白名單，而當前地址不在其中。請到高德控制臺給該 Key 添加 <code>localhost</code> 白名單（或改用無白名單的 Key），詳見 使用說明書.md 第八節 Q1。',
+  '准备中': '準備中',
+  '解析地址': '解析地址',
+  '计算距离矩阵': '計算距離矩陣',
+  '求解最优路径': '求解最優路徑',
+  '完成': '完成',
+  '绘制路线': '繪製路線',
 };
