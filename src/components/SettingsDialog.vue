@@ -5,8 +5,10 @@
 import { ref, watch } from 'vue';
 import { getSettings, updateSettings, resetSettings, DEFAULTS } from '../core/config.js';
 import { createLogger } from '../core/logger.js';
+import { useI18n } from '../i18n/index.js';
 
 const log = createLogger('SettingsDialog');
+const { t } = useI18n();
 
 const props = defineProps({
   visible: { type: Boolean, default: false }
@@ -55,7 +57,7 @@ function reset() {
     class="fixed inset-0 bg-black/60 flex items-center justify-center z-50"
     @click.self="emit('close')"
   >
-    <div class="bg-panel border border-line rounded-lg w-[520px] max-h-[85vh] overflow-y-auto">
+    <div class="bg-panel border border-line rounded-lg w-[min(520px,calc(100vw-24px))] max-h-[85vh] overflow-y-auto">
       <div class="px-4 py-3 border-b border-line flex items-center justify-between">
         <h2 class="text-sm font-semibold text-strong">设置</h2>
         <button class="text-muted hover:text-main" @click="emit('close')">×</button>
@@ -73,13 +75,7 @@ function reset() {
                 class="w-full text-xs bg-base text-strong border border-edge rounded px-2 py-1.5"
                 placeholder="用于地图渲染与地理编码"
               />
-              <p class="text-[10px] text-faint mt-1 leading-relaxed">
-                <span class="text-muted font-medium">用途：</span>在浏览器里渲染地图、地图选点、地址搜索与地理编码。<br />
-                <span class="text-muted font-medium">申请：</span>console.amap.com → 应用管理 → 创建新应用 →
-                添加 Key，平台选择「<strong>Web端 (JS API)</strong>」。<br />
-                <span class="text-muted font-medium">注意：</span>此 Key 需配套下方安全密钥；
-                若配置了域名白名单，需包含 localhost。
-              </p>
+              <p class="text-[10px] text-faint mt-1 leading-relaxed" v-html="t('html.settingsJs')"></p>
             </div>
             <div>
               <label class="block text-[11px] text-muted mb-1">安全密钥</label>
@@ -88,11 +84,7 @@ function reset() {
                 class="w-full text-xs bg-base text-strong border border-edge rounded px-2 py-1.5"
                 placeholder="JS API 绑定的安全密钥"
               />
-              <p class="text-[10px] text-faint mt-1 leading-relaxed">
-                <span class="text-muted font-medium">用途：</span>配合上面的 JS API Key 做安全校验（2021 年后申请的 Key 必填）。<br />
-                <span class="text-muted font-medium">在哪里看：</span>控制台该 JS Key 的详情/「设置」里，
-                名为安全密钥（securityJsCode），原样复制到这里。
-              </p>
+              <p class="text-[10px] text-faint mt-1 leading-relaxed" v-html="t('html.settingsSec')"></p>
             </div>
             <div>
               <label class="block text-[11px] text-muted mb-1">
@@ -103,15 +95,7 @@ function reset() {
                 class="w-full text-xs bg-base text-strong border border-edge rounded px-2 py-1.5"
                 placeholder="用于获取真实路网距离"
               />
-              <p class="text-[10px] text-faint mt-1 leading-relaxed">
-                <span class="text-muted font-medium">用途：</span>通过 HTTP 接口获取真实路网距离与路线
-                （距离矩阵、路径规划），是本工具计算的核心，不在网页里显示地图。<br />
-                <span class="text-muted font-medium">申请：</span>同一个应用下<strong>再添加一个 Key</strong>，
-                平台选择「<strong>Web服务</strong>」。<br />
-                <span class="text-muted font-medium">注意：</span>它与 JS API Key 是
-                <strong>两个不同的 Key，不能混用</strong>——填反会报 INVALID_USER_KEY(10001)。
-                个人账号有每日调用配额，10 个点规划一次约 45 次请求。
-              </p>
+              <p class="text-[10px] text-faint mt-1 leading-relaxed" v-html="t('html.settingsWeb')"></p>
             </div>
           </div>
         </section>
@@ -136,12 +120,7 @@ function reset() {
                 class="w-full text-xs bg-base text-strong border border-edge rounded px-2 py-1.5"
                 placeholder="留空则无法使用 AI 助手"
               />
-              <p class="text-[10px] text-faint mt-1 leading-relaxed">
-                <span class="text-muted font-medium">用途：</span>仅 AI 助手对话使用，手动规划完全不需要它
-                （距离与路线数据都来自高德接口，不经大模型）。<br />
-                <span class="text-muted font-medium">申请：</span>platform.deepseek.com
-                （或所选兼容服务商的开放平台）注册后创建 API Key。
-              </p>
+              <p class="text-[10px] text-faint mt-1 leading-relaxed" v-html="t('html.settingsLlm')"></p>
             </div>
             <div>
               <label class="block text-[11px] text-muted mb-1">模型名称</label>
@@ -217,13 +196,7 @@ function reset() {
         </section>
 
         <!-- 持久化说明：防止用户误以为关闭网页后要重新填写 -->
-        <p class="text-[11px] text-faint leading-relaxed border-t border-line pt-3">
-          <span class="text-muted font-medium">关于保存：</span>
-          以上配置保存在本机浏览器的 localStorage——
-          <span class="text-soft">关闭网页、明天再开、重启电脑都<span class="font-medium">不会丢失，无需重新填写</span></span>；
-          仅在换浏览器、清除浏览器数据或换电脑时才需要重填。
-          喜欢文件方式配置的，见项目内「API密钥配置」文件夹（含模板与示例）。
-        </p>
+        <p class="text-[11px] text-faint leading-relaxed border-t border-line pt-3" v-html="t('html.settingsPersist')"></p>
       </div>
 
       <div class="px-4 py-3 border-t border-line flex justify-between">

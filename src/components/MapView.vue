@@ -8,8 +8,10 @@ import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
 import { MapRenderer } from '../core/mapRenderer.js';
 import { createLogger } from '../core/logger.js';
 import { reportError, wrapError } from '../core/errors.js';
+import { useI18n } from '../i18n/index.js';
 
 const log = createLogger('MapView');
+const { t } = useI18n();
 
 const props = defineProps({
   points: { type: Array, required: true },
@@ -320,11 +322,7 @@ watch(
       v-if="tileMissing"
       class="absolute top-3 left-1/2 -translate-x-1/2 max-w-[90%] bg-[rgb(var(--c-warn-bg))] border border-[rgb(var(--c-warn-border))] text-[rgb(var(--c-warn-text))] text-[11px] rounded-md pl-3 pr-2 py-2 leading-relaxed z-10 flex items-start gap-2"
     >
-      <span>
-        底图瓦片未加载：你的高德 JS Key 可能设置了域名白名单，而当前地址不在其中。
-        请到高德控制台给该 Key 添加 <code>localhost</code> 白名单（或改用无白名单的 Key），
-        详见 使用说明书.md 第八节 Q1。
-      </span>
+      <span v-html="t('html.tileHint')"></span>
       <button
         class="shrink-0 w-4 h-4 flex items-center justify-center text-[rgb(var(--c-warn-text))] hover:bg-[rgb(var(--c-warn-border))]/40 border-[rgb(var(--c-warn-border))]/60 rounded-full text-[10px] leading-none mt-0.5"
         title="关闭提示（本次会话不再显示）"
@@ -364,7 +362,7 @@ watch(
       <!-- 图层面板 -->
       <div
         v-if="layersOpen"
-        class="w-[212px] bg-panel border border-edge rounded-lg shadow-lg p-3 text-left"
+        class="w-[min(212px,calc(100vw-24px))] bg-panel border border-edge rounded-lg shadow-lg p-3 text-left"
       >
         <p class="text-[11px] text-muted mb-1.5">地图类型</p>
         <div class="grid grid-cols-3 gap-1.5 mb-3">
@@ -430,7 +428,7 @@ watch(
 
       <p
         v-if="editMode"
-        class="px-2 py-1 rounded bg-panel/95 border border-edge text-[10px] text-muted leading-relaxed max-w-[180px] text-left"
+        class="px-2 py-1 rounded bg-panel/95 border border-edge text-[10px] text-muted leading-relaxed max-w-[min(180px,calc(100vw-24px))] text-left"
       >
         点击地图空白处：新增点位<br />点击已有标记：移除该点
       </p>

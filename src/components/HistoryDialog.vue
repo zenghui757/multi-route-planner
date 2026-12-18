@@ -64,7 +64,7 @@ function onClear() {
     class="fixed inset-0 bg-black/60 flex items-center justify-center z-50"
     @click.self="emit('close')"
   >
-    <div class="bg-panel border border-line rounded-lg w-[560px] max-h-[85vh] flex flex-col">
+    <div class="bg-panel border border-line rounded-lg w-[min(560px,calc(100vw-24px))] max-h-[85vh] flex flex-col">
       <div class="px-4 py-3 border-b border-line flex items-center justify-between shrink-0">
         <div>
           <h2 class="text-sm font-semibold text-strong">规划历史</h2>

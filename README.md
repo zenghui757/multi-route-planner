@@ -69,7 +69,7 @@
 npm install
 
 # 2. 配置你自己的高德 Key（二选一）
-#    方式 A：npm run dev 后在提醒横幅点「去配置」，在设置面板填写（立即生效、永久保存）
+#    方式 A：npm start 后在提醒横幅点「去配置」，在设置面板填写（立即生效、永久保存）
 #    方式 B：打开「API密钥配置」文件夹，右键 .env.local 用记事本填写三个 Key 保存，
 #           把文件复制到项目根目录后重启（文件已备好，无需改名）：
 #      VITE_AMAP_JS_KEY         高德 JS API Key（地图渲染 / 地理编码）
@@ -77,7 +77,7 @@ npm install
 #      VITE_AMAP_WEB_KEY        高德 Web 服务 Key（距离计算 / 路线绘制）
 
 # 3. 启动
-npm run dev
+npm start
 # 浏览器打开 http://localhost:5173
 ```
 
@@ -98,9 +98,9 @@ Key 申请入口：<https://console.amap.com> （「Web端(JS API)」Key + 安�
 `vite build` 会把 `.env.local` 里的 Key **编译进 dist 的 JS 文件**。因此：
 
 ```bash
-npm run build            # 本机自用构建。若存在 .env.local，prebuild 会警告 Key 将被嵌入
-npm run build:publish    # 对外发布构建：自动临时移除 .env.local → 构建 → 自动还原，
+npm run build            # 对外发布构建（默认）：自动临时移除 .env.local → 构建 → 自动还原，
                          # 产物不含任何 Key，使用者打开后按启动提示填写自己的 Key
+npm run build:local      # 本机自用构建（含你的 Key，仅自己看，不要上传 dist）
 ```
 
 `.env.local` 已被 `.gitignore` 忽略，git 提交/分享源码时不会带出。
@@ -208,7 +208,7 @@ npm run build:publish    # 对外发布构建：自动临时移除 .env.local �
 │       └── probe-*.mjs                接口探测脚本（排查接口问题时用）
 │
 ├── screenshots/                   文档截图（各功能界面，底图正常加载状态）
-└── dist/                          生产构建产物（npm run build:publish）
+└── dist/                          生产构建产物（npm run build）
 ```
 
 ---
@@ -226,7 +226,7 @@ node scripts/dev/test-integration.mjs
 # 批量地址解析单测
 node scripts/dev/test-parse-text.mjs
 
-# 浏览器端到端验证（需先 npm run dev；Key 运行时注入）
+# 浏览器端到端验证（需先 npm start；Key 运行时注入）
 node scripts/dev/verify-edit-alt.mjs   # 编辑模式/备选路线/路况/主控复选框
 node scripts/dev/verify-history.mjs    # 规划历史：记录/恢复/刷新保留/清空
 node scripts/dev/verify-key-banner.mjs # 未配置提醒横幅闭环

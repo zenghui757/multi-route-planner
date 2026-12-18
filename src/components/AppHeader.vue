@@ -11,6 +11,9 @@ import {
   STAR_DIRECTION
 } from '../core/config.js';
 import { MAP_STYLE_OPTIONS, getManualMapStyle, setManualMapStyle } from '../core/mapRenderer.js';
+import { useI18n } from '../i18n/index.js';
+
+const { locale, setLocale, langs } = useI18n();
 
 const props = defineProps({
   mode: { type: String, required: true },
@@ -85,17 +88,17 @@ const isOpen = computed(() => props.mode === PLANNER_MODE.OPEN);
 
 <template>
   <header
-    class="flex items-center gap-4 px-4 py-2.5 bg-panel border-b border-line shrink-0"
+    class="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-2.5 bg-panel border-b border-line shrink-0"
   >
-    <h1 class="text-sm font-semibold text-strong whitespace-nowrap">路径规划工具</h1>
+    <h1 class="text-sm font-semibold text-strong min-w-0 leading-snug">路径规划工具</h1>
 
     <!-- 模式切换 -->
-    <div class="flex bg-base rounded-lg p-0.5">
+    <div class="flex bg-base rounded-lg p-0.5 shrink-0">
       <button
         v-for="m in modes"
         :key="m.value"
         :title="m.tip"
-        class="px-3 py-1 text-xs rounded-md transition-colors"
+        class="px-3 py-1 text-xs rounded-md transition-colors whitespace-nowrap"
         :class="
           mode === m.value
             ? 'bg-blue-600 text-white'
@@ -110,7 +113,7 @@ const isOpen = computed(() => props.mode === PLANNER_MODE.OPEN);
     <!-- 星型方向（仅星型模式显示） -->
     <select
       v-if="isStar"
-      class="text-xs bg-base text-main border border-edge rounded-md px-2 py-1.5"
+      class="text-xs bg-base text-main border border-edge rounded-md px-2 py-1.5 shrink-0 max-w-full"
       :value="starDirection"
       @change="emit('update:starDirection', $event.target.value)"
     >
@@ -120,7 +123,7 @@ const isOpen = computed(() => props.mode === PLANNER_MODE.OPEN);
 
     <!-- 出行方式 -->
     <select
-      class="text-xs bg-base text-main border border-edge rounded-md px-2 py-1.5"
+      class="text-xs bg-base text-main border border-edge rounded-md px-2 py-1.5 shrink-0 max-w-full"
       :value="travelMode"
       @change="emit('update:travelMode', $event.target.value)"
     >
@@ -129,13 +132,13 @@ const isOpen = computed(() => props.mode === PLANNER_MODE.OPEN);
       </option>
     </select>
 
-    <div class="flex-1"></div>
+    <div class="flex-1 min-w-0"></div>
 
-    <span class="text-xs text-faint">{{ pointCount }} 个点位</span>
+    <span class="text-xs text-faint whitespace-nowrap shrink-0">{{ pointCount }} 个点位</span>
 
     <!-- 地图底图样式：直接试，选中的样式会被记住 -->
     <select
-      class="text-xs bg-base text-main border border-edge rounded-md px-2 py-1.5"
+      class="text-xs bg-base text-main border border-edge rounded-md px-2 py-1.5 shrink-0 max-w-[180px]"
       title="地图底图样式（选中后自动记住，不再随日间/夜间切换）"
       :value="mapStyleValue"
       @change="onMapStyleChange($event.target.value)"
@@ -146,8 +149,20 @@ const isOpen = computed(() => props.mode === PLANNER_MODE.OPEN);
       <option value="__auto__">地图：跟随主题</option>
     </select>
 
+    <!-- 语言切换（不参与翻译，选项用各语言本名） -->
+    <select
+      class="text-xs bg-base text-main border border-edge rounded-md px-2 py-1.5 shrink-0 max-w-full"
+      aria-label="语言 / Language"
+      title="语言 / Language"
+      data-i18n-skip
+      :value="locale"
+      @change="setLocale($event.target.value)"
+    >
+      <option v-for="l in langs" :key="l.code" :value="l.code">{{ l.label }}</option>
+    </select>
+
     <button
-      class="px-2.5 py-1.5 text-xs text-main border border-edge rounded-md hover:bg-subtle transition-colors"
+      class="px-2.5 py-1.5 text-xs text-main border border-edge rounded-md hover:bg-subtle transition-colors shrink-0 whitespace-nowrap"
       :title="isLight ? '切换到夜间模式' : '切换到日间模式'"
       @click="toggleTheme"
     >
@@ -155,32 +170,32 @@ const isOpen = computed(() => props.mode === PLANNER_MODE.OPEN);
     </button>
 
     <button
-      class="px-2.5 py-1.5 text-xs text-soft border border-edge rounded-md hover:bg-subtle transition-colors"
+      class="px-2.5 py-1.5 text-xs text-soft border border-edge rounded-md hover:bg-subtle transition-colors shrink-0 whitespace-nowrap"
       @click="emit('load-demo')"
     >
       示例
     </button>
     <button
-      class="px-2.5 py-1.5 text-xs text-soft border border-edge rounded-md hover:bg-subtle transition-colors"
+      class="px-2.5 py-1.5 text-xs text-soft border border-edge rounded-md hover:bg-subtle transition-colors shrink-0 whitespace-nowrap"
       title="本次使用期间的规划记录（关闭网页自动清零）"
       @click="emit('open-history')"
     >
       历史
     </button>
     <button
-      class="px-2.5 py-1.5 text-xs text-soft border border-edge rounded-md hover:bg-subtle transition-colors"
+      class="px-2.5 py-1.5 text-xs text-soft border border-edge rounded-md hover:bg-subtle transition-colors shrink-0 whitespace-nowrap"
       @click="emit('open-settings')"
     >
       设置
     </button>
     <button
-      class="px-2.5 py-1.5 text-xs text-soft border border-edge rounded-md hover:bg-subtle transition-colors"
+      class="px-2.5 py-1.5 text-xs text-soft border border-edge rounded-md hover:bg-subtle transition-colors shrink-0 whitespace-nowrap"
       @click="emit('open-ai')"
     >
       AI 助手
     </button>
     <button
-      class="px-4 py-1.5 text-xs font-medium rounded-md transition-colors"
+      class="px-4 py-1.5 text-xs font-medium rounded-md transition-colors shrink-0 whitespace-nowrap"
       :class="
         canPlan
           ? 'bg-blue-600 text-white hover:bg-blue-500'

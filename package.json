@@ -5,10 +5,9 @@
   "type": "module",
   "description": "一对多地图导航路线获取工具（最终版）：中心辐射/闭环/单程路线 + 公交出行 + 大模型智能规划",
   "scripts": {
-    "dev": "vite",
-    "prebuild": "node scripts/build-publish.mjs --check-only",
-    "build": "vite build",
-    "build:publish": "node scripts/build-publish.mjs",
+    "start": "vite",
+    "build": "node scripts/build-publish.mjs",
+    "build:local": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {

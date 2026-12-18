@@ -7,6 +7,7 @@ import App from './App.vue';
 import './styles/main.css';
 import { createLogger } from './core/logger.js';
 import { reportError, wrapError } from './core/errors.js';
+import { startDomI18n } from './i18n/dom.js';
 
 const log = createLogger('main');
 
@@ -66,5 +67,8 @@ app.config.warnHandler = (msg, instance, trace) => {
 };
 
 app.mount('#app');
+
+/* 多语言：挂载后把整页按当前语言翻译，并跟随 Vue 的后续更新 */
+startDomI18n();
 
 log.info('应用已挂载');

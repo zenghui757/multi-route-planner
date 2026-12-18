@@ -11,7 +11,7 @@ node scripts/dev/test-solver.mjs        # 纯算法，无需网络与 Key
 node scripts/dev/test-parse-text.mjs    # 纯解析，无需网络与 Key
 
 # 需要真实高德 Key 的脚本会读项目根目录的 .env.local；
-# 浏览器验证类脚本需要先起 npm run dev。
+# 浏览器验证类脚本需要先起 npm start。
 ```
 
 新增或调整脚本时注意：本目录比 `scripts/` 深一层，

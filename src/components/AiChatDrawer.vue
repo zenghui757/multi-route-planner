@@ -276,7 +276,7 @@ function handleKeydown(e) {
     class="fixed inset-0 bg-black/50 flex justify-end z-40"
     @click.self="emit('close')"
   >
-    <div class="w-[440px] h-full bg-panel border-l border-line flex flex-col">
+    <div class="w-[min(440px,100vw)] h-full bg-panel border-l border-line flex flex-col">
       <div class="px-4 py-3 border-b border-line flex items-center justify-between shrink-0">
         <div>
           <h2 class="text-sm font-semibold text-strong">AI 路径规划助手</h2>

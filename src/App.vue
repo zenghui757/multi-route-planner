@@ -2,7 +2,8 @@
 /**
  * App.vue —— 根组件（唯一职责：组装各面板、串联用户操作与规划流程）
  */
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
+import { useI18n } from './i18n/index.js';
 import AppHeader from './components/AppHeader.vue';
 import PointPanel from './components/PointPanel.vue';
 import MapView from './components/MapView.vue';
@@ -18,6 +19,17 @@ import { get } from './core/config.js';
 import { reverseGeocode } from './core/geocoder.js';
 
 const log = createLogger('App');
+const { t, locale } = useI18n();
+
+// 页面标题跟随语言（DOM 适配层翻译不了 <title>）
+watch(
+  locale,
+  (code) => {
+    document.title = t('整合版路径规划工具');
+    document.documentElement.setAttribute('lang', code);
+  },
+  { immediate: true }
+);
 
 const {
   state,
@@ -257,12 +269,7 @@ function handleRestoreHistory(rec) {
       v-if="!amapConfigured"
       class="px-3 py-2 bg-[rgb(var(--c-warn-bg))] border-b border-[rgb(var(--c-warn-border))] text-[rgb(var(--c-warn-text))] text-xs flex items-center gap-3 shrink-0"
     >
-      <span class="flex-1 leading-relaxed">
-        <strong>尚未配置高德 API Key</strong>——地图与路线规划暂不可用。
-        点击「去配置」在设置面板填写（<span class="font-medium">一次填写永久保存在本机，关掉网页也不用重填</span>），
-        或打开项目内「API密钥配置」文件夹，按说明用配置文件方式填写。
-        申请入口：console.amap.com
-      </span>
+      <span class="flex-1 leading-relaxed" v-html="t('html.banner')"></span>
       <button
         class="shrink-0 px-2.5 py-1 rounded border border-[rgb(var(--c-warn-border))] bg-[rgb(var(--c-warn-border))]/50 hover:bg-[rgb(var(--c-warn-border))]/80 font-medium"
         @click="showSettings = true"

@@ -97,3 +97,48 @@ button {
   background-color: rgb(var(--c-subtle)) !important;
   color: rgb(var(--c-strong)) !important;
 }
+
+/* ============ 多语言适配：防止长译文撑破按钮与浮层 ============ */
+/* 长复合词（德语、西班牙语等）允许在必要时断开，而不是溢出容器 */
+body {
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 表单控件不超出父容器，文本类控件允许自动换行 */
+select, input, textarea {
+  max-width: 100%;
+}
+
+/* 弹窗 / 抽屉（fixed 全屏遮罩的直接子元素）：宽度受视口约束，内容区过矮时滚动 */
+.fixed.inset-0 > div {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+}
+.fixed.inset-0 > div * {
+  overflow-wrap: anywhere;
+}
+
+/* 浮层中的按钮、选项标签允许折行，避免翻译变长后被裁切 */
+.fixed.inset-0 button,
+.fixed.inset-0 label,
+.fixed.inset-0 option,
+.fixed.inset-0 select {
+  white-space: normal;
+  height: auto;
+  min-height: 1.5rem;
+}
+
+/* 顶栏在窄屏 / 长语言下自然换行（已加 flex-wrap），仅压缩间距 */
+@media (max-width: 900px) {
+  header {
+    row-gap: 6px;
+  }
+}
+
+/* 下拉列表（图层 / 备选路线）里的文本不截断溢出 */
+[class*='absolute'][class*='top-full'] {
+  max-width: calc(100vw - 24px);
+  overflow-wrap: anywhere;
+}
