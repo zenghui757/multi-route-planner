@@ -214,7 +214,7 @@ function reset() {
             取消
           </button>
           <button
-            class="px-4 py-1.5 text-xs bg-blue-600 text-white rounded hover:bg-blue-500"
+            class="px-4 py-1.5 text-xs bg-strong text-base rounded hover:opacity-85"
             @click="save"
           >
             保存

@@ -101,7 +101,7 @@ const isOpen = computed(() => props.mode === PLANNER_MODE.OPEN);
         class="px-3 py-1 text-xs rounded-md transition-colors whitespace-nowrap"
         :class="
           mode === m.value
-            ? 'bg-blue-600 text-white'
+            ? 'bg-strong text-base'
             : 'text-muted hover:text-main'
         "
         @click="emit('update:mode', m.value)"
@@ -198,7 +198,7 @@ const isOpen = computed(() => props.mode === PLANNER_MODE.OPEN);
       class="px-4 py-1.5 text-xs font-medium rounded-md transition-colors shrink-0 whitespace-nowrap"
       :class="
         canPlan
-          ? 'bg-blue-600 text-white hover:bg-blue-500'
+          ? 'bg-strong text-base hover:opacity-85'
           : 'bg-subtle text-faint cursor-not-allowed'
       "
       :disabled="!canPlan"

@@ -11,12 +11,18 @@ import { startDomI18n } from './i18n/dom.js';
 
 const log = createLogger('main');
 
-/* 主题：挂载前恢复上次选择，避免闪烁（dark 为默认） */
+/* 主题：挂载前恢复上次选择，避免闪烁；无记录时跟随系统（浅色为兜底） */
 try {
-  const savedTheme = localStorage.getItem('mrp_theme') === 'light' ? 'light' : 'dark';
-  document.documentElement.classList.add(savedTheme);
+  const savedTheme = localStorage.getItem('mrp_theme');
+  const prefersDark =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = savedTheme === 'light' || savedTheme === 'dark'
+    ? savedTheme
+    : (prefersDark ? 'dark' : 'light');
+  document.documentElement.classList.add(theme);
 } catch (e) {
-  document.documentElement.classList.add('dark');
+  document.documentElement.classList.add('light');
 }
 
 log.info('应用启动中…');

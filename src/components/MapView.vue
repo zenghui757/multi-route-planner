@@ -338,7 +338,7 @@ watch(
         class="px-2.5 py-1.5 rounded-md text-[11px] shadow border transition-colors"
         :class="
           layersOpen
-            ? 'bg-panel text-main border-blue-500'
+            ? 'bg-panel text-main border-strong'
             : 'bg-panel text-soft border-edge hover:text-main'
         "
         title="图层：底图类型 / 实时路况 / 视角"
@@ -350,7 +350,7 @@ watch(
         class="px-2.5 py-1.5 rounded-md text-[11px] font-medium shadow border transition-colors"
         :class="
           editMode
-            ? 'bg-blue-600 text-white border-blue-500'
+            ? 'bg-strong text-base border-strong'
             : 'bg-panel text-soft border-edge hover:text-main'
         "
         :title="editMode ? '编辑模式已开启：点击地图加点，点击标记删点' : '开启编辑模式后才能在地图上选点'"
@@ -362,7 +362,7 @@ watch(
       <!-- 图层面板 -->
       <div
         v-if="layersOpen"
-        class="w-[min(212px,calc(100vw-24px))] bg-panel border border-edge rounded-lg shadow-lg p-3 text-left"
+        class="w-[min(212px,calc(100vw-24px))] bg-panel border border-edge rounded-lg shadow-sm p-3 text-left"
       >
         <p class="text-[11px] text-muted mb-1.5">地图类型</p>
         <div class="grid grid-cols-3 gap-1.5 mb-3">
@@ -372,7 +372,7 @@ watch(
             class="flex flex-col items-center gap-1 rounded-md py-1.5 border transition-colors"
             :class="
               baseLayer === b.value
-                ? 'border-blue-500 bg-blue-500/10 text-main'
+                ? 'border-strong bg-subtle text-main'
                 : 'border-transparent text-soft hover:bg-subtle'
             "
             @click="setBaseLayer(b.value)"
@@ -389,13 +389,13 @@ watch(
         <div class="flex flex-col gap-1">
           <button
             class="flex items-center justify-between px-2 py-1.5 rounded-md text-[11px] transition-colors"
-            :class="trafficOn ? 'bg-blue-500/10 text-main' : 'text-soft hover:bg-subtle'"
+            :class="trafficOn ? 'bg-subtle text-main' : 'text-soft hover:bg-subtle'"
             @click="toggleTraffic"
           >
             <span>实时路况</span>
             <span
               class="w-7 h-4 rounded-full relative transition-colors shrink-0"
-              :class="trafficOn ? 'bg-blue-600' : 'bg-edge'"
+              :class="trafficOn ? 'bg-strong' : 'bg-edge'"
             >
               <span
                 class="absolute top-0.5 w-3 h-3 rounded-full bg-white transition-all"
@@ -405,13 +405,13 @@ watch(
           </button>
           <button
             class="flex items-center justify-between px-2 py-1.5 rounded-md text-[11px] transition-colors"
-            :class="is3D ? 'bg-blue-500/10 text-main' : 'text-soft hover:bg-subtle'"
+            :class="is3D ? 'bg-subtle text-main' : 'text-soft hover:bg-subtle'"
             @click="toggle3D"
           >
             <span>3D 视角</span>
             <span
               class="w-7 h-4 rounded-full relative transition-colors shrink-0"
-              :class="is3D ? 'bg-blue-600' : 'bg-edge'"
+              :class="is3D ? 'bg-strong' : 'bg-edge'"
             >
               <span
                 class="absolute top-0.5 w-3 h-3 rounded-full bg-white transition-all"

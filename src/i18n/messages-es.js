@@ -1,6 +1,6 @@
 /** Mensajes en español (clave = texto original en chino simplificado) */
 export default {
-  '整合版路径规划工具': '🗺️ Planificador de rutas',
+  '整合版路径规划工具': 'Planificador de rutas',
   '尚未配置高德 API Key——地图与路线规划暂不可用。点击「去配置」在设置面板填写（一次填写永久保存在本机，关掉网页也不用重填），或打开项目内「API密钥配置」文件夹，按说明用配置文件方式填写。申请入口：console.amap.com':
     'Aún no se ha configurado la clave de API de AMap: el mapa y la planificación no están disponibles. Pulsa «Configurar» para introducirla en el panel de ajustes (se guarda en este equipo; no hace falta volver a escribirla al cerrar). También puedes abrir la carpeta «API密钥配置» y seguir las instrucciones del archivo. Solicítala en console.amap.com',
   '去配置': 'Configurar',
@@ -9,10 +9,10 @@ export default {
   '显示日志 / 错误': 'Mostrar registros / errores',
   '个点位': '{n} puntos',
 
-  '路径规划工具': '🗺️ Planificador de rutas',
-  '中心辐射': '⭐ Centro y radios',
-  '闭环路线': '🔁 Ruta circular',
-  '单程路线': '➡️ Ruta de ida',
+  '路径规划工具': 'Planificador de rutas',
+  '中心辐射': 'Centro y radios',
+  '闭环路线': 'Ruta circular',
+  '单程路线': 'Ruta de ida',
   '以中心点为枢纽，分别往返各目标点（如配送、巡查）':
     'Un centro con ida y vuelta a cada destino (p. ej. reparto, inspección)',
   '从起点出发转一圈回到起点（如环线配送、巡检）':
@@ -21,10 +21,10 @@ export default {
     'Visitar todos los puntos en orden sin volver al origen',
   '同起点 → 多终点': 'Un origen → varios destinos',
   '多起点 → 同终点': 'Varios orígenes → un destino',
-  '驾车': '🚗 Coche',
-  '步行': '🚶 A pie',
-  '骑行': '🚴 Bici',
-  '公交': '🚌 Transporte',
+  '驾车': 'Coche',
+  '步行': 'A pie',
+  '骑行': 'Bici',
+  '公交': 'Transporte',
   '地图底图样式（选中后自动记住，不再随日间/夜间切换）':
     'Estilo del mapa (se recuerda; deja de seguir el tema claro/oscuro)',
   '地图：{name}': 'Mapa: {name}',
@@ -38,27 +38,27 @@ export default {
   '雅士灰': 'Gris clásico',
   '草色青': 'Verde pradera',
   '马卡龙': 'Macarrón',
-  '夜间模式': '🌙 Oscuro',
-  '日间模式': '☀️ Claro',
+  '夜间模式': 'Oscuro',
+  '日间模式': 'Claro',
   '切换到夜间模式': 'Cambiar a modo oscuro',
   '切换到日间模式': 'Cambiar a modo claro',
-  '示例': '🎯 Ejemplo',
-  '历史': '🕘 Historial',
-  '设置': '⚙️ Ajustes',
-  'AI 助手': '🤖 Asistente IA',
-  '开始规划': '▶️ Planificar',
-  '规划中…': '⏳ Planificando…',
+  '示例': 'Ejemplo',
+  '历史': 'Historial',
+  '设置': 'Ajustes',
+  'AI 助手': 'Asistente IA',
+  '开始规划': 'Planificar',
+  '规划中…': 'Planificando…',
   '本次使用期间的规划记录（关闭网页自动清零）':
     'Historial de esta sesión (se borra al cerrar la página)',
-  '语言': '🌐 Idioma',
+  '语言': 'Idioma',
 
   '中心点与目标': 'Centro y destinos',
-  '点位管理': '📍 Puntos',
+  '点位管理': 'Puntos',
   '收起': 'Contraer',
   '批量粘贴': 'Pegar en lote',
   '输入目标地址后回车': 'Escribe la dirección del destino y pulsa Enter',
   '输入地址后回车': 'Escribe una dirección y pulsa Enter',
-  '加': '➕ Añadir',
+  '加': 'Añadir',
   '支持换行、逗号、顿号、分号、Tab 等分隔（可混用）&#10;例如：&#10;北京南站、天安门、中关村、五道口':
     'Separa con saltos de línea, comas, punto y coma, tabulaciones, etc. (puedes mezclarlos)\nEjemplo:\nBeijing Sur, Tiananmen, Zhongguancun, Wudaokou',
   '批量添加': 'Añadir todos',
@@ -69,23 +69,23 @@ export default {
   '尚未添加点位': 'Aún no hay puntos',
   '可在上方输入地址，或点击「示例」快速体验':
     'Escribe una dirección arriba o pulsa «Ejemplo» para probarlo',
-  '保存': '💾 Guardar',
+  '保存': 'Guardar',
   '取消': 'Cancelar',
   '尚未解析坐标': 'Coordenadas sin resolver',
   '待解析': 'Pendiente',
   '修改': 'Editar',
-  '清空全部': '🗑️ Vaciar todo',
+  '清空全部': 'Vaciar todo',
 
   '底图瓦片未加载：你的高德 JS Key 可能设置了域名白名单，而当前地址不在其中。请到高德控制台给该 Key 添加 localhost 白名单（或改用无白名单的 Key），详见 使用说明书.md 第八节 Q1。':
     'No se cargaron los mosaicos del mapa: tu clave JS de AMap puede tener una lista blanca de dominios que no incluye este origen. Añade localhost en la consola de AMap (o usa una clave sin lista blanca). Consulta la sección 8, Q1 de 使用说明书.md.',
   '关闭提示（本次会话不再显示）': 'Cerrar (no mostrar más en esta sesión)',
-  '图层': '🗂️ Capas',
+  '图层': 'Capas',
   '图层：底图类型 / 实时路况 / 视角': 'Capas: mapa base / tráfico en vivo / ángulo',
   '编辑模式已开启：点击地图加点，点击标记删点':
     'Modo edición activo: haz clic en el mapa para añadir, en un marcador para quitarlo',
   '开启编辑模式后才能在地图上选点': 'Activa el modo edición para elegir puntos en el mapa',
   '编辑中（点击标记可删点）': 'Editando (clic en un marcador para quitarlo)',
-  '编辑选点': '✏️ Editar puntos',
+  '编辑选点': 'Editar puntos',
   '地图类型': 'Mapa base',
   '标准地图': 'Estándar',
   '卫星地图': 'Satélite',
@@ -97,7 +97,7 @@ export default {
   '点击地图空白处：新增点位': 'Clic en un área vacía: añadir un punto',
   '点击已有标记：移除该点': 'Clic en un marcador existente: quitar ese punto',
 
-  '规划结果': '📊 Resultados',
+  '规划结果': 'Resultados',
   '添加点位后点击「开始规划」': 'Añade puntos y pulsa «Planificar»',
   '结果将在这里显示': 'Los resultados aparecerán aquí',
   '总距离': 'Distancia total',
@@ -127,8 +127,8 @@ export default {
   '返回起点': 'Volver al origen',
   '有 {n} 対点位之间无可用路线，相关距离已按不可达处理':
     '{n} pares de puntos no tienen ruta disponible y se tratan como inaccesibles',
-  '导出 CSV': '⬇️ Exportar CSV',
-  '导出 JSON': '⬇️ Exportar JSON',
+  '导出 CSV': 'Exportar CSV',
+  '导出 JSON': 'Exportar JSON',
   '高德推荐': 'AMap recomendada',
   '方案 {n}': 'Opción {n}',
   '最快': 'Más rápida',
@@ -153,7 +153,7 @@ export default {
   '结果已导出为 CSV': 'Resultados exportados como CSV',
   '结果已导出为 JSON': 'Resultados exportados como JSON',
 
-  '规划历史': '🕘 Historial de rutas',
+  '规划历史': 'Historial de rutas',
   '本次使用期间自动记录（最多 20 条）；关闭网页后自动清零，刷新页面不丢失':
     'Se guarda automáticamente en esta sesión (máx. 20); se borra al cerrar la página y se conserva al recargar',
   '暂无历史记录': 'Sin historial',
@@ -231,7 +231,7 @@ export default {
     '. Solo tendrás que reintroducirlos si cambias de navegador, borras los datos o cambias de equipo. Para configurar por archivo, mira la carpeta «API密钥配置» (plantillas y ejemplos).',
   '恢复默认参数': 'Restablecer valores predeterminados',
 
-  'AI 路径规划助手': '🤖 Asistente de rutas IA',
+  'AI 路径规划助手': 'Asistente de rutas IA',
   '用自然语言描述需求，距离由真实路网计算':
     'Describe tu viaje en lenguaje natural; las distancias salen de la red vial real',
   '例如：': 'Por ejemplo:',

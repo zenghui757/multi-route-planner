@@ -39,9 +39,9 @@ onBeforeUnmount(() => {
 
 const LEVEL_CLASS = {
   DEBUG: 'text-faint',
-  INFO: 'text-blue-400',
-  WARN: 'text-amber-400',
-  ERROR: 'text-red-400'
+  INFO: 'text-main',
+  WARN: 'text-[rgb(var(--c-warn-text))]',
+  ERROR: 'text-[rgb(var(--c-error-title))]'
 };
 
 function levelWeight(level) {
@@ -135,7 +135,7 @@ function handleClearErrors() {
       >
         <div class="flex gap-2">
           <span class="text-faint shrink-0">{{ formatTime(e.timestamp) }}</span>
-          <span class="text-red-400 shrink-0">{{ e.code }}</span>
+          <span class="text-[rgb(var(--c-error-title))] shrink-0">{{ e.code }}</span>
           <span class="text-soft break-all">{{ formatError(e) }}</span>
         </div>
       </div>

@@ -298,7 +298,7 @@ function handleKeydown(e) {
         <template v-for="(m, i) in uiMessages" :key="i">
           <!-- 用户消息 -->
           <div v-if="m.role === 'user'" class="flex justify-end">
-            <div class="max-w-[85%] bg-blue-600 text-white text-xs rounded-lg px-3 py-2">
+            <div class="max-w-[85%] bg-strong text-base text-xs rounded-lg px-3 py-2">
               {{ m.content }}
             </div>
           </div>
@@ -336,7 +336,7 @@ function handleKeydown(e) {
           v-model="input"
           rows="3"
           placeholder="描述你的规划需求（Enter 发送，Shift+Enter 换行）"
-          class="w-full text-xs bg-base text-strong border border-edge rounded px-2.5 py-2 placeholder-faint focus:outline-none focus:border-blue-500 resize-none"
+          class="w-full text-xs bg-base text-strong border border-edge rounded px-2.5 py-2 placeholder-faint focus:outline-none focus:border-strong resize-none"
           @keydown="handleKeydown"
         ></textarea>
         <div class="flex justify-end mt-2">
@@ -345,7 +345,7 @@ function handleKeydown(e) {
             :class="
               loading || !input.trim()
                 ? 'bg-subtle text-faint cursor-not-allowed'
-                : 'bg-blue-600 text-white hover:bg-blue-500'
+                : 'bg-strong text-base hover:opacity-85'
             "
             :disabled="loading || !input.trim()"
             @click="send"
