@@ -94,18 +94,18 @@ const roleOf = (i) => {
 /** 各角色对应的行底色 / 徽标样式 / 徽标文字 */
 const ROLE_UI = {
   hub: {
-    row: 'bg-subtle border border-strong/40',
-    badge: 'bg-strong text-base',
+    row: 'bg-blue-500/10 border border-blue-500/40',
+    badge: 'bg-blue-600 text-white',
     text: '心'
   },
   start: {
-    row: 'bg-subtle border border-edge',
-    badge: 'bg-strong text-base',
+    row: 'bg-[rgb(var(--c-ok-bg))] border border-[rgb(var(--c-ok-border))]',
+    badge: 'bg-green-600 text-white',
     text: '起'
   },
   end: {
-    row: 'bg-subtle border border-edge',
-    badge: 'bg-strong text-base',
+    row: 'bg-[rgb(var(--c-error-bg))] border border-[rgb(var(--c-error-border))]',
+    badge: 'bg-red-600 text-white',
     text: '终'
   },
   normal: {
@@ -178,11 +178,11 @@ onMounted(async () => {
           v-model="input"
           :placeholder="isStar() ? '输入目标地址后回车' : '输入地址后回车'"
           :disabled="disabled"
-          class="flex-1 min-w-0 text-xs bg-base text-strong border border-edge rounded px-2 py-1.5 placeholder-faint appearance-none focus:outline-none focus:border-strong"
+          class="flex-1 min-w-0 text-xs bg-base text-strong border border-edge rounded px-2 py-1.5 placeholder-faint appearance-none focus:outline-none focus:border-blue-500"
           @keyup.enter="handleAdd"
         />
         <button
-          class="px-2.5 text-xs bg-strong text-base rounded hover:opacity-85 disabled:bg-subtle disabled:text-faint"
+          class="px-2.5 text-xs bg-blue-600 text-white rounded hover:bg-blue-500 disabled:bg-subtle disabled:text-faint"
           :disabled="disabled"
           @click="handleAdd"
         >
@@ -196,7 +196,7 @@ onMounted(async () => {
           v-model="pasteText"
           rows="4"
           placeholder="支持换行、逗号、顿号、分号、Tab 等分隔（可混用）&#10;例如：&#10;北京南站、天安门、中关村、五道口"
-          class="w-full text-xs bg-base text-strong border border-edge rounded px-2 py-1.5 placeholder-faint appearance-none focus:outline-none focus:border-strong resize-none"
+          class="w-full text-xs bg-base text-strong border border-edge rounded px-2 py-1.5 placeholder-faint appearance-none focus:outline-none focus:border-blue-500 resize-none"
         ></textarea>
         <button
           class="w-full mt-1 px-2 py-1 text-xs bg-subtle text-main rounded hover:bg-subtle"
@@ -268,19 +268,19 @@ onMounted(async () => {
         <template v-if="editingId === p.id">
           <input
             v-model="editText"
-            class="flex-1 min-w-0 text-xs bg-base text-strong border border-strong rounded px-1.5 py-0.5 appearance-none focus:outline-none"
+            class="flex-1 min-w-0 text-xs bg-base text-strong border border-blue-500 rounded px-1.5 py-0.5 appearance-none focus:outline-none"
             @keyup.enter="saveEdit(p.id)"
             @keyup.esc="cancelEdit"
           />
           <button
-            class="text-faint hover:text-[rgb(var(--c-ok-text))] shrink-0 px-1"
+            class="text-faint hover:text-green-400 shrink-0 px-1"
             title="保存"
             @click="saveEdit(p.id)"
           >
             ✓
           </button>
           <button
-            class="text-faint hover:text-[rgb(var(--c-error-title))] shrink-0 px-1"
+            class="text-faint hover:text-red-400 shrink-0 px-1"
             title="取消"
             @click="cancelEdit"
           >
@@ -293,12 +293,12 @@ onMounted(async () => {
           <span class="flex-1 min-w-0 truncate text-main" :title="p.name">{{ p.name }}</span>
           <span
             v-if="!Number.isFinite(p.lng)"
-            class="text-[10px] text-[rgb(var(--c-warn-text))] shrink-0"
+            class="text-[10px] text-amber-500 shrink-0"
             title="尚未解析坐标"
             >待解析</span
           >
           <button
-            class="text-faint hover:text-main shrink-0 px-1"
+            class="text-faint hover:text-blue-400 shrink-0 px-1"
             :disabled="disabled"
             title="修改"
             @click="startEdit(p)"
@@ -306,7 +306,7 @@ onMounted(async () => {
             ✎
           </button>
           <button
-            class="text-faint hover:text-[rgb(var(--c-error-title))] shrink-0 px-1"
+            class="text-faint hover:text-red-400 shrink-0 px-1"
             :disabled="disabled"
             @click="emit('remove', p.id)"
           >

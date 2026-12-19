@@ -239,7 +239,7 @@ function exportJSON() {
         <p class="mb-2">{{ progress.stage }}…</p>
         <div v-if="progress.total > 0" class="w-full bg-subtle rounded-full h-1.5">
           <div
-            class="bg-strong h-1.5 rounded-full transition-all"
+            class="bg-blue-500 h-1.5 rounded-full transition-all"
             :style="{ width: `${(progress.done / progress.total) * 100}%` }"
           ></div>
         </div>
@@ -317,7 +317,7 @@ function exportJSON() {
           </div>
           <div class="w-full bg-subtle rounded-full h-1.5">
             <div
-              class="bg-strong h-1.5 rounded-full transition-all"
+              class="bg-emerald-500 h-1.5 rounded-full transition-all"
               :style="{ width: `${(drawProgress.done / drawProgress.total) * 100}%` }"
             ></div>
           </div>
@@ -345,7 +345,7 @@ function exportJSON() {
             >
               <input
                 type="checkbox"
-                class="accent-strong cursor-pointer"
+                class="accent-blue-600 cursor-pointer"
                 :checked="allSelected"
                 :indeterminate.prop="someSelected"
                 @change="onMasterToggle"
@@ -360,7 +360,7 @@ function exportJSON() {
             <div class="flex items-center gap-2">
               <input
                 type="checkbox"
-                class="shrink-0 accent-strong cursor-pointer"
+                class="shrink-0 accent-blue-600 cursor-pointer"
                 :checked="isSelected(k + 1)"
                 @change="emit('toggle-step', k + 1)"
               />
@@ -369,7 +369,7 @@ function exportJSON() {
               </span>
               <span class="flex-1 min-w-0 truncate text-main text-xs" :title="it.name">{{ it.name }}</span>
               <span class="shrink-0 text-right leading-tight">
-                <span class="block text-xs" :class="it.reachable ? 'text-soft' : 'text-[rgb(var(--c-warn-text))]'">
+                <span class="block text-xs" :class="it.reachable ? 'text-soft' : 'text-amber-500'">
                   {{ it.reachable ? formatDistance(dispOf(k + 1, it.distance, null).distance) : '不可达' }}
                 </span>
                 <span
@@ -410,7 +410,7 @@ function exportJSON() {
               ></div>
               <div
                 v-if="altOpen === k + 1"
-                class="absolute left-0 right-0 top-full mt-1 z-20 rounded-md border border-edge bg-panel shadow-sm py-1 max-h-56 overflow-y-auto"
+                class="absolute left-0 right-0 top-full mt-1 z-20 rounded-md border border-edge bg-panel shadow-lg py-1 max-h-56 overflow-y-auto"
               >
                 <div
                   v-for="(a, ai) in altOf(k + 1)"
@@ -421,7 +421,7 @@ function exportJSON() {
                   @click="chooseAlt(k + 1, ai)"
                 >
                   <span>{{ altOptionLabel(k + 1, ai) }}</span>
-                  <span v-if="altTags(k + 1, ai)" class="text-[9px] text-main shrink-0">
+                  <span v-if="altTags(k + 1, ai)" class="text-[9px] text-blue-500 shrink-0">
                     {{ altTags(k + 1, ai) }}
                   </span>
                 </div>
@@ -445,7 +445,7 @@ function exportJSON() {
                 <span class="flex-1 text-soft">{{ partText(p) }}</span>
                 <span class="shrink-0 text-faint">{{ partMeta(p) }}</span>
               </div>
-              <p v-if="detailOf(k + 1).fallback" class="text-[10px] text-[rgb(var(--c-warn-text))] mt-1">
+              <p v-if="detailOf(k + 1).fallback" class="text-[10px] text-amber-500 mt-1">
                 该段接口返回异常，地图上以直线示意
               </p>
             </div>
@@ -471,7 +471,7 @@ function exportJSON() {
             >
               <input
                 type="checkbox"
-                class="accent-strong cursor-pointer"
+                class="accent-blue-600 cursor-pointer"
                 :checked="allSelected"
                 :indeterminate.prop="someSelected"
                 @change="onMasterToggle"
@@ -489,13 +489,13 @@ function exportJSON() {
             <div class="flex items-center gap-2">
               <input
                 type="checkbox"
-                class="shrink-0 accent-strong cursor-pointer"
+                class="shrink-0 accent-blue-600 cursor-pointer"
                 :checked="isSelected(r.step)"
                 @change="emit('toggle-step', r.step)"
               />
               <span
                 class="w-4 h-4 rounded-full text-[10px] flex items-center justify-center shrink-0"
-                :class="r.isReturn ? 'bg-subtle text-soft' : 'bg-strong text-base'"
+                :class="r.isReturn ? 'bg-subtle text-soft' : 'bg-blue-600 text-white'"
               >
                 {{ r.step }}
               </span>
@@ -504,7 +504,7 @@ function exportJSON() {
                   {{ r.fromName }} → {{ r.toName }}
                 </p>
                 <p class="text-[10px] text-muted mt-0.5">
-                  <span :class="dispOf(r.step, r.distance, r.duration).distance === null ? 'text-[rgb(var(--c-warn-text))]' : ''">
+                  <span :class="dispOf(r.step, r.distance, r.duration).distance === null ? 'text-amber-500' : ''">
                     {{
                       dispOf(r.step, r.distance, r.duration).distance === null
                         ? '不可达'
@@ -548,7 +548,7 @@ function exportJSON() {
               ></div>
               <div
                 v-if="altOpen === r.step"
-                class="absolute left-0 right-0 top-full mt-1 z-20 rounded-md border border-edge bg-panel shadow-sm py-1 max-h-56 overflow-y-auto"
+                class="absolute left-0 right-0 top-full mt-1 z-20 rounded-md border border-edge bg-panel shadow-lg py-1 max-h-56 overflow-y-auto"
               >
                 <div
                   v-for="(a, ai) in altOf(r.step)"
@@ -559,7 +559,7 @@ function exportJSON() {
                   @click="chooseAlt(r.step, ai)"
                 >
                   <span>{{ altOptionLabel(r.step, ai) }}</span>
-                  <span v-if="altTags(r.step, ai)" class="text-[9px] text-main shrink-0">
+                  <span v-if="altTags(r.step, ai)" class="text-[9px] text-blue-500 shrink-0">
                     {{ altTags(r.step, ai) }}
                   </span>
                 </div>
@@ -583,7 +583,7 @@ function exportJSON() {
                 <span class="flex-1 text-soft">{{ partText(p) }}</span>
                 <span class="shrink-0 text-faint">{{ partMeta(p) }}</span>
               </div>
-              <p v-if="detailOf(r.step).fallback" class="text-[10px] text-[rgb(var(--c-warn-text))] mt-1">
+              <p v-if="detailOf(r.step).fallback" class="text-[10px] text-amber-500 mt-1">
                 该段接口返回异常，地图上以直线示意
               </p>
             </div>

@@ -94,7 +94,7 @@ function onClear() {
             <p class="text-[10px] text-muted mt-0.5">{{ summaryLine(r) }}</p>
           </div>
           <button
-            class="shrink-0 px-2 py-1 text-[11px] bg-strong text-base rounded hover:opacity-85"
+            class="shrink-0 px-2 py-1 text-[11px] bg-blue-600 text-white rounded hover:bg-blue-500"
             @click="onRestore(r)"
           >
             恢复

@@ -137,7 +137,7 @@ export function createLogger(module) {
       }
       const cost = Math.round(performance.now() - start);
       timers.delete(key);
-      write('DEBUG', m, `${label} 耗时 ${cost}ms`);
+      write('DEBUG', m, `⏱ ${label} 耗时 ${cost}ms`);
       return cost;
     }
   };

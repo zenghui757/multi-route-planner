@@ -341,7 +341,7 @@ function handleRestoreHistory(rec) {
         <span>{{ state.progress.stage }}</span>
         <div v-if="state.progress.total > 0" class="w-40 bg-subtle rounded-full h-1.5">
           <div
-            class="bg-strong h-1.5 rounded-full transition-all"
+            class="bg-blue-500 h-1.5 rounded-full transition-all"
             :style="{ width: `${(state.progress.done / state.progress.total) * 100}%` }"
           ></div>
         </div>
@@ -351,7 +351,7 @@ function handleRestoreHistory(rec) {
         <span>{{ drawProgress.stage }}</span>
         <div class="w-40 bg-subtle rounded-full h-1.5">
           <div
-            class="bg-strong h-1.5 rounded-full transition-all"
+            class="bg-emerald-500 h-1.5 rounded-full transition-all"
             :style="{ width: `${(drawProgress.done / drawProgress.total) * 100}%` }"
           ></div>
         </div>
@@ -361,11 +361,11 @@ function handleRestoreHistory(rec) {
       <div class="flex-1"></div>
       <button
         class="hover:text-main"
-        :class="errorCount > 0 ? 'text-[rgb(var(--c-error-title))]' : ''"
+        :class="errorCount > 0 ? 'text-red-400' : ''"
         @click="showLog = !showLog"
       >
         {{ showLog ? '隐藏' : '显示' }}日志 / 错误
-        <span v-if="errorCount > 0" class="text-[rgb(var(--c-error-title))]">（{{ errorCount }}）</span>
+        <span v-if="errorCount > 0" class="text-red-400">（{{ errorCount }}）</span>
       </button>
     </div>
 
