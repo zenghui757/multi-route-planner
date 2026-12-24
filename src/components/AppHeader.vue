@@ -10,7 +10,7 @@ import {
   TRAVEL_MODE_LABEL,
   STAR_DIRECTION
 } from '../core/config.js';
-import { MAP_STYLE_OPTIONS, getManualMapStyle, setManualMapStyle } from '../core/mapRenderer.js';
+import { MAP_STYLE_OPTIONS, getManualMapStyle, setManualMapStyle } from '../core/map/mapStyle.js';
 import { useI18n } from '../i18n/index.js';
 
 const { locale, setLocale, langs } = useI18n();
