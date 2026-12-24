@@ -16,7 +16,9 @@
 import { locale, t, dictLookup, DICTS } from './index.js';
 
 const ATTRS = ['title', 'placeholder', 'aria-label'];
-const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA']);
+const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE']);
+/** 这些标签只翻译属性（placeholder 等），不翻译内部文本 */
+const ATTR_ONLY_TAGS = new Set(['TEXTAREA']);
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
 
 /** 带变量的句子：整句（空白已剥离）匹配后转成带占位符的词条 */
@@ -72,7 +74,7 @@ function hasSkipAncestor(el) {
 function translateNodeText(node) {
   const parent = node.parentNode;
   if (!parent || parent.nodeType !== 1) return;
-  if (hasSkipAncestor(parent)) return;
+  if (ATTR_ONLY_TAGS.has(parent.tagName) || hasSkipAncestor(parent)) return;
 
   if (node.__i18nOut !== undefined && node.nodeValue !== node.__i18nOut) {
     node.__i18nSrc = node.nodeValue;
@@ -121,9 +123,9 @@ function walk(root) {
   const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const p = node.parentNode;
-      return p && p.nodeType === 1 && hasSkipAncestor(p)
-        ? NodeFilter.FILTER_REJECT
-        : NodeFilter.FILTER_ACCEPT;
+      return p && p.nodeType === 1 && !ATTR_ONLY_TAGS.has(p.tagName) && !hasSkipAncestor(p)
+        ? NodeFilter.FILTER_ACCEPT
+        : NodeFilter.FILTER_REJECT;
     }
   });
   let n;

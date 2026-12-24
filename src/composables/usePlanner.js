@@ -15,6 +15,7 @@ import { pushHistory } from '../core/planHistory.js';
 import { solveTSP } from '../core/solver/tsp.js';
 import { solveStar } from '../core/solver/star.js';
 import { PLANNER_MODE, STAR_DIRECTION, TRAVEL_MODE, get } from '../core/config.js';
+import { t } from '../i18n/index.js';
 
 const log = createLogger('usePlanner');
 
@@ -155,7 +156,8 @@ function clearPoints() {
 /** 加载示例数据 */
 function loadDemo() {
   clearPoints();
-  DEMO_POINTS.forEach((p) => addPoint(p));
+  // name 仅用于界面显示，按当前语言本地化；address 保持中文原文（供地理编码/路线检索）
+  DEMO_POINTS.forEach((p) => addPoint({ ...p, name: t(p.name) }));
   state.startIndex = 0;
   state.endIndex = null;
   log.info(`已加载 ${DEMO_POINTS.length} 个示例点位`);

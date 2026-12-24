@@ -10,6 +10,7 @@
  */
 
 import { createLogger } from './logger.js';
+import { tr } from '../i18n/runtime.js';
 
 const log = createLogger('errors');
 
@@ -100,7 +101,7 @@ export class AppError extends Error {
    * @param {Error} meta.cause 原始错误
    */
   constructor(code, meta = {}) {
-    const defaultMsg = ErrorCode[code] || '未知错误';
+    const defaultMsg = tr(ErrorCode[code] || '未知错误');
     super(meta.message || defaultMsg);
 
     this.name = 'AppError';
@@ -122,13 +123,13 @@ export class AppError extends Error {
   /** 面向用户的提示语（含处理建议） */
   getUserMessage() {
     const hint = ErrorHint[this.code];
-    const base = ErrorCode[this.code] || this.message;
-    return hint ? `${base}。${hint}` : base;
+    const base = tr(ErrorCode[this.code] || this.message);
+    return hint ? `${base}。${tr(hint)}` : base;
   }
 
   /** 一行式摘要，便于日志与展示 */
   toString() {
-    return `[${this.code}] ${this.message} | 定位:${this.location}`;
+    return `[${this.code}] ${tr(this.message)} | ${tr('定位')}:${this.location}`;
   }
 }
 
@@ -162,7 +163,7 @@ export function wrapError(err, meta = {}) {
   return new AppError(code, {
     ...meta,
     cause: err instanceof Error ? err : null,
-    message: meta.message || `${ErrorCode[code] || '未知错误'}（${causeMsg}）`
+    message: meta.message || `${tr(ErrorCode[code] || '未知错误')}（${causeMsg}）`
   });
 }
 
@@ -188,14 +189,21 @@ function safeStringify(v) {
  */
 export function formatError(err) {
   if (!(err instanceof AppError)) {
-    return `[GEN_000] ${err && err.message ? err.message : safeStringify(err)} | 定位:未包装异常`;
+    const raw = err && err.message ? err.message : safeStringify(err);
+    return `[GEN_000] ${tr(raw)} | ${tr('定位')}:${tr('未包装异常')}`;
   }
-  let text = `[${err.code}] ${err.message} | 定位:${err.location}`;
+  let text = `[${err.code}] ${tr(err.message)} | ${tr('定位')}:${err.location}`;
   if (err.context && Object.keys(err.context).length > 0) {
-    text += ` | 上下文:${safeStringify(err.context)}`;
+    // 上下文里的中文取值也走词表（如 keyType: '高德 JS API Key'），非字符串原样保留
+    const ctx = {};
+    for (const k of Object.keys(err.context)) {
+      const v = err.context[k];
+      ctx[k] = typeof v === 'string' ? tr(v) : v;
+    }
+    text += ` | ${tr('上下文')}:${safeStringify(ctx)}`;
   }
   if (err.cause && err.cause.message) {
-    text += ` | 原因:${err.cause.message}`;
+    text += ` | ${tr('原因')}:${tr(err.cause.message)}`;
   }
   return text;
 }

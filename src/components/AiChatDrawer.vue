@@ -19,6 +19,7 @@ import { formatDistance, formatDuration } from '../core/format.js';
 import { createLogger } from '../core/logger.js';
 import { reportError, wrapError } from '../core/errors.js';
 import { PLANNER_MODE } from '../core/config.js';
+import { t } from '../i18n/index.js';
 
 const log = createLogger('AiChatDrawer');
 
@@ -231,7 +232,7 @@ async function send() {
     reportError(appErr);
     uiMessages.value.push({
       role: 'assistant',
-      content: `出错了：${appErr.getUserMessage()}`,
+      content: `${t('出错了：')}${appErr.getUserMessage()}`,
       isError: true
     });
   } finally {

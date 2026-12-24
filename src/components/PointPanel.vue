@@ -5,6 +5,7 @@
 import { ref, onMounted } from 'vue';
 import { createLogger } from '../core/logger.js';
 import { getAMap } from '../core/amapLoader.js';
+import { t } from '../i18n/index.js';
 
 const log = createLogger('PointPanel');
 
@@ -261,7 +262,7 @@ onMounted(async () => {
           class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] shrink-0"
           :class="ROLE_UI[roleOf(i)].badge"
         >
-          {{ ROLE_UI[roleOf(i)].text || i + 1 }}
+          {{ ROLE_UI[roleOf(i)].text ? t(ROLE_UI[roleOf(i)].text) : i + 1 }}
         </span>
 
         <!-- 编辑态：内联输入框 + 保存/取消 -->

@@ -10,7 +10,7 @@
 
 > 用户手册见 [使用说明书.md](./使用说明书.md)（安装、配置、功能详解、常见问题）；
 >   
-> 密钥配置详见 [API密钥配置/填写说明.md](./API密钥配置/填写说明.md)。
+> 密钥配置详见 [api-key-config/填写说明.md](./api-key-config/填写说明.md)。
 
 ---
 
@@ -57,10 +57,10 @@
 ## 二、快速开始
 
 > **本仓库不含任何 API Key。** 根目录的 `.env.local`（真正生效的那份配置）已被 `.gitignore` 忽略、
-> 不随项目分发；`API密钥配置/.env.local` 是随仓库公开的**占位模板**，里面只有「在这里填入…」这类提示文字。
+> 不随项目分发；`api-key-config/.env.local` 是随仓库公开的**占位模板**，里面只有「在这里填入…」这类提示文字。
 > 首次启动会显示醒目提醒，
 >   
-> 按下面两种方式任选其一配置即可。项目内「**API密钥配置**」文件夹有完整说明、
+> 按下面两种方式任选其一配置即可。项目内「**api-key-config**」文件夹有完整说明、
 >   
 > 模板与填写示例（面板填写一次即永久保存在本机，关掉网页也不用重填）。
 
@@ -70,7 +70,7 @@ npm install
 
 # 2. 配置你自己的高德 Key（二选一）
 #    方式 A：npm start 后在提醒横幅点「去配置」，在设置面板填写（立即生效、永久保存）
-#    方式 B：打开「API密钥配置」文件夹，右键 .env.local 用记事本填写三个 Key 保存，
+#    方式 B：打开「api-key-config」文件夹，右键 .env.local 用记事本填写三个 Key 保存，
 #           把文件复制到项目根目录后重启（文件已备好，无需改名）：
 #      VITE_AMAP_JS_KEY         高德 JS API Key（地图渲染 / 地理编码）
 #      VITE_AMAP_SECURITY_CODE  JS API 安全密钥
@@ -145,10 +145,10 @@ npm run build:local      # 本机自用构建（含你的 Key，仅自己看，�
 ├── package.json                   依赖与脚本
 ├── vite.config.js                 Vite 配置（env 注入、base:'./'）
 ├── tailwind.config.js             Tailwind 语义色板（明暗主题）
-├── .env.local                     高德 Key（绝不提交；模板见 API密钥配置/）
+├── .env.local                     高德 Key（绝不提交；模板见 api-key-config/）
 ├── 使用说明书.md                   用户手册（安装/配置/功能/FAQ）
 ├── README.md                      本文件
-├── API密钥配置/                    密钥配置中心：填写说明.md + 配置模板 + 已填写示例
+├── api-key-config/                    密钥配置中心：填写说明.md + 配置模板 + 已填写示例
 │
 ├── src/
 │   ├── main.js                    应用入口，注册全局错误兜底

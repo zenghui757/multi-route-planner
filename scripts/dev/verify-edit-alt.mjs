@@ -37,7 +37,7 @@ function readKeys() {
 }
 const foundKeys = readKeys();
 if (!foundKeys) {
-  console.error('[Key 缺失] 本验证需要地图真实加载。请按「API密钥配置/填写说明.md」配置 .env.local 后重试。');
+  console.error('[Key 缺失] 本验证需要地图真实加载。请按「api-key-config/填写说明.md」配置 .env.local 后重试。');
   process.exit(1);
 }
 

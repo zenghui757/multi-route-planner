@@ -8,6 +8,8 @@ import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { subscribeLogs, clearLogs, getLogs, LEVEL_NAMES } from '../core/logger.js';
 import { subscribeErrors, clearErrors, getErrors, formatError } from '../core/errors.js';
 import { formatTime } from '../core/format.js';
+import { t } from '../i18n/index.js';
+import { tr } from '../i18n/runtime.js';
 
 const props = defineProps({
   visible: { type: Boolean, default: false }
@@ -73,7 +75,7 @@ function handleClearErrors() {
           :class="tab === 'logs' ? 'bg-subtle text-strong' : 'text-muted hover:text-main'"
           @click="tab = 'logs'"
         >
-          日志 ({{ logs.length }})
+          {{ t('日志 ({n})', { n: logs.length }) }}
         </button>
         <button
           class="px-2 py-0.5 text-[11px] rounded"
@@ -84,12 +86,12 @@ function handleClearErrors() {
           "
           @click="tab = 'errors'"
         >
-          错误 ({{ errors.length }})
+          {{ t('错误 ({n})', { n: errors.length }) }}
         </button>
       </div>
 
       <div v-if="tab === 'logs'" class="flex items-center gap-1.5">
-        <span class="text-[11px] text-faint">级别</span>
+        <span class="text-[11px] text-faint">{{ t('级别') }}</span>
         <select
           v-model="minLevel"
           class="text-[11px] bg-panel text-main border border-edge rounded px-1.5 py-0.5"
@@ -104,14 +106,14 @@ function handleClearErrors() {
         class="text-[11px] text-muted hover:text-main"
         @click="tab === 'logs' ? handleClearLogs() : handleClearErrors()"
       >
-        清空
+        {{ t('清空') }}
       </button>
     </div>
 
     <!-- 日志列表 -->
     <div v-if="tab === 'logs'" class="flex-1 overflow-y-auto px-2 py-1 font-mono text-[11px]">
       <div v-if="filteredLogs().length === 0" class="text-faint py-4 text-center">
-        暂无日志
+        {{ t('暂无日志') }}
       </div>
       <div
         v-for="l in filteredLogs()"
@@ -121,13 +123,13 @@ function handleClearErrors() {
         <span class="text-faint shrink-0">{{ l.time }}</span>
         <span class="shrink-0 w-12" :class="LEVEL_CLASS[l.level]">{{ l.level }}</span>
         <span class="text-muted shrink-0">[{{ l.module }}]</span>
-        <span class="text-soft break-all">{{ l.message }}</span>
+        <span class="text-soft break-all">{{ tr(l.message) }}</span>
       </div>
     </div>
 
     <!-- 错误列表 -->
     <div v-else class="flex-1 overflow-y-auto px-2 py-1 font-mono text-[11px]">
-      <div v-if="errors.length === 0" class="text-faint py-4 text-center">暂无错误记录</div>
+      <div v-if="errors.length === 0" class="text-faint py-4 text-center">{{ t('暂无错误记录') }}</div>
       <div
         v-for="(e, i) in errors"
         :key="i"

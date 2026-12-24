@@ -1,8 +1,8 @@
 /** Mensajes en español (clave = texto original en chino simplificado) */
 export default {
   '整合版路径规划工具': '🗺️ Planificador de rutas',
-  '尚未配置高德 API Key——地图与路线规划暂不可用。点击「去配置」在设置面板填写（一次填写永久保存在本机，关掉网页也不用重填），或打开项目内「API密钥配置」文件夹，按说明用配置文件方式填写。申请入口：console.amap.com':
-    'Aún no se ha configurado la clave de API de AMap: el mapa y la planificación no están disponibles. Pulsa «Configurar» para introducirla en el panel de ajustes (se guarda en este equipo; no hace falta volver a escribirla al cerrar). También puedes abrir la carpeta «API密钥配置» y seguir las instrucciones del archivo. Solicítala en console.amap.com',
+  '尚未配置高德 API Key——地图与路线规划暂不可用。点击「去配置」在设置面板填写（一次填写永久保存在本机，关掉网页也不用重填），或打开项目内「api-key-config」文件夹，按说明用配置文件方式填写。申请入口：console.amap.com':
+    'Aún no se ha configurado la clave de API de AMap: el mapa y la planificación no están disponibles. Pulsa «Configurar» para introducirla en el panel de ajustes (se guarda en este equipo; no hace falta volver a escribirla al cerrar). También puedes abrir la carpeta «api-key-config» y seguir las instrucciones del archivo. Solicítala en console.amap.com',
   '去配置': 'Configurar',
   '就绪': 'Listo',
   '隐藏日志 / 错误': 'Ocultar registros / errores',
@@ -227,8 +227,8 @@ export default {
     'Todo se guarda en el localStorage de este navegador — ',
   '关闭网页、明天再开、重启电脑都': 'cerrar la página, volver mañana o reiniciar el equipo ',
   '不会丢失，无需重新填写': 'no los pierde; no hace falta volver a escribirlos',
-  '；仅在换浏览器、清除浏览器数据或换电脑时才需要重填。喜欢文件方式配置的，见项目内「API密钥配置」文件夹（含模板与示例）。':
-    '. Solo tendrás que reintroducirlos si cambias de navegador, borras los datos o cambias de equipo. Para configurar por archivo, mira la carpeta «API密钥配置» (plantillas y ejemplos).',
+  '；仅在换浏览器、清除浏览器数据或换电脑时才需要重填。喜欢文件方式配置的，见项目内「api-key-config」文件夹（含模板与示例）。':
+    '. Solo tendrás que reintroducirlos si cambias de navegador, borras los datos o cambias de equipo. Para configurar por archivo, mira la carpeta «api-key-config» (plantillas y ejemplos).',
   '恢复默认参数': 'Restablecer valores predeterminados',
 
   'AI 路径规划助手': '🤖 Asistente de rutas IA',
@@ -242,5 +242,15 @@ export default {
   '思考中…': 'Pensando…',
   '描述你的规划需求（Enter 发送，Shift+Enter 换行）':
     'Describe tu petición (Enter para enviar, Shift+Enter para nueva línea)',
-  '发送': 'Enviar'
+  '发送': 'Enviar',
+  // 角色徽标（心=中心点 / 起=起点 / 终=终点）与内置示例地名
+  "心": "C",
+  "起": "I",
+  "终": "F",
+  "北京南站": "Estación de Pekín Sur",
+  "天安门": "Tiananmen",
+  "中关村": "Zhongguancun",
+  "五道口": "Wudaokou",
+  "望京SOHO": "Wangjing SOHO",
+  "鸟巢": "Nido de Pájaro"
 };

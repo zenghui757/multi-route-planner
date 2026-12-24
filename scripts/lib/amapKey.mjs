@@ -5,7 +5,7 @@
  *   import { requireWebKey } from './lib/amapKey.mjs';
  *   const KEY = requireWebKey();
  *
- * .env.local 缺失时给出指引并退出（提示按「API密钥配置/填写说明.md」配置）。
+ * .env.local 缺失时给出指引并退出（提示按「api-key-config/填写说明.md」配置）。
  */
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -28,7 +28,7 @@ export function requireWebKey() {
   const key = readEnvKey('VITE_AMAP_WEB_KEY');
   if (!key) {
     console.error('[Key 缺失] 未在项目根目录 .env.local 中找到 VITE_AMAP_WEB_KEY。');
-    console.error('[Key 缺失] 请按「API密钥配置/填写说明.md」配置后重试。');
+    console.error('[Key 缺失] 请按「api-key-config/填写说明.md」配置后重试。');
     console.error('[Key 缺失] （浏览器端在设置面板填的 Key 存于 localStorage，Node 脚本读不到，文件方式二者通用）');
     process.exit(1);
   }

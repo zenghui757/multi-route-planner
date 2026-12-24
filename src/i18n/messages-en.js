@@ -6,8 +6,8 @@
 export default {
   /* ---------- app shell ---------- */
   '整合版路径规划工具': 'Route Planner',
-  '尚未配置高德 API Key——地图与路线规划暂不可用。点击「去配置」在设置面板填写（一次填写永久保存在本机，关掉网页也不用重填），或打开项目内「API密钥配置」文件夹，按说明用配置文件方式填写。申请入口：console.amap.com':
-    'AMap API Key is not configured yet — map and route planning are unavailable. Click “Configure” to fill it in the settings panel (saved on this device; no need to re-enter after closing), or open the “API密钥配置” folder and follow the file-based instructions. Apply at console.amap.com',
+  '尚未配置高德 API Key——地图与路线规划暂不可用。点击「去配置」在设置面板填写（一次填写永久保存在本机，关掉网页也不用重填），或打开项目内「api-key-config」文件夹，按说明用配置文件方式填写。申请入口：console.amap.com':
+    'AMap API Key is not configured yet — map and route planning are unavailable. Click “Configure” to fill it in the settings panel (saved on this device; no need to re-enter after closing), or open the “api-key-config” folder and follow the file-based instructions. Apply at console.amap.com',
   '去配置': 'Configure',
   '就绪': 'Ready',
   '隐藏日志 / 错误': 'Hide logs / errors',
@@ -241,8 +241,8 @@ export default {
     'All settings are stored in this browser’s localStorage — ',
   '关闭网页、明天再开、重启电脑都': 'closing the page, reopening tomorrow or rebooting ',
   '不会丢失，无需重新填写': 'will not lose them; no need to re-enter',
-  '；仅在换浏览器、清除浏览器数据或换电脑时才需要重填。喜欢文件方式配置的，见项目内「API密钥配置」文件夹（含模板与示例）。':
-    '. You only need to re-enter them when switching browsers, clearing browser data or changing computers. For a file-based setup, see the “API密钥配置” folder (templates and examples included).',
+  '；仅在换浏览器、清除浏览器数据或换电脑时才需要重填。喜欢文件方式配置的，见项目内「api-key-config」文件夹（含模板与示例）。':
+    '. You only need to re-enter them when switching browsers, clearing browser data or changing computers. For a file-based setup, see the “api-key-config” folder (templates and examples included).',
   '恢复默认参数': 'Reset defaults',
 
   /* ---------- AI drawer ---------- */
@@ -258,5 +258,15 @@ export default {
   '思考中…': 'Thinking…',
   '描述你的规划需求（Enter 发送，Shift+Enter 换行）':
     'Describe your planning request (Enter to send, Shift+Enter for a new line)',
-  '发送': 'Send'
+  '发送': 'Send',
+  // 角色徽标（心=中心点 / 起=起点 / 终=终点）与内置示例地名
+  "心": "C",
+  "起": "S",
+  "终": "E",
+  "北京南站": "Beijing South Railway Station",
+  "天安门": "Tiananmen",
+  "中关村": "Zhongguancun",
+  "五道口": "Wudaokou",
+  "望京SOHO": "Wangjing SOHO",
+  "鸟巢": "Bird's Nest"
 };
